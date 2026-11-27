@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -37,9 +39,9 @@ app.get("/keiyo2/create", (req, res) => {
 // Read
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  const id = req.params.number;
+  const detail = station2[ id ];
+  res.render('keiyo2_detail', {data: detail, id: id} );
 });
 
 // Delete
