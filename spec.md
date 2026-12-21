@@ -60,7 +60,7 @@ Webページの構造と動的な表示内容はEJSで定義し，サーバー�
 
 ## ページ遷移
 
-一覧画面から技を選択して詳細画面へ移動し，詳細画面からその技の変更画面または削除確認画面へ移動する．追加・変更・削除の確定後は一覧画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
+一覧画面から技を選択して詳細画面へ移動し，詳細画面からその技の変更画面または削除確認画面へ移動する．追加・削除の確定後は一覧画面へ戻り，変更の確定後は変更内容を反映した詳細画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
 
 ```mermaid
 stateDiagram-v2
@@ -77,7 +77,7 @@ start_taido --> add_taido: 追加画面を表示
 add_taido --> start_taido: 追加を確定
 add_taido --> start_taido: キャンセル
 details_taido --> change_taido: 変更画面を表示
-change_taido --> start_taido: 変更を確定
+change_taido --> details_taido: 変更を確定
 change_taido --> details_taido: キャンセル
 details_taido --> delete_taido: 削除確認画面を表示
 delete_taido --> start_taido: 削除を確定
@@ -109,7 +109,7 @@ delete_taido --> details_taido: キャンセル
 
 ## ページ遷移
 
-一覧画面から施設を選択して詳細画面へ移動し，詳細画面からその施設の変更画面または削除確認画面へ移動する．追加・変更・削除の確定後は一覧画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
+一覧画面から施設を選択して詳細画面へ移動し，詳細画面からその施設の変更画面または削除確認画面へ移動する．追加・削除の確定後は一覧画面へ戻り，変更の確定後は変更内容を反映した詳細画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
 
 ```mermaid
 stateDiagram-v2
@@ -126,7 +126,7 @@ start_facility --> add_facility: 追加画面を表示
 add_facility --> start_facility: 追加を確定
 add_facility --> start_facility: キャンセル
 details_facility --> change_facility: 変更画面を表示
-change_facility --> start_facility: 変更を確定
+change_facility --> details_facility: 変更を確定
 change_facility --> details_facility: キャンセル
 details_facility --> delete_facility: 削除確認画面を表示
 delete_facility --> start_facility: 削除を確定
@@ -157,7 +157,7 @@ delete_facility --> details_facility: キャンセル
 
 ## ページ遷移
 
-一覧画面から仮面ライダーを選択して詳細画面へ移動し，詳細画面からその仮面ライダーの変更画面または削除確認画面へ移動する．追加・変更・削除の確定後は一覧画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
+一覧画面から仮面ライダーを選択して詳細画面へ移動し，詳細画面からその仮面ライダーの変更画面または削除確認画面へ移動する．追加・削除の確定後は一覧画面へ戻り，変更の確定後は変更内容を反映した詳細画面へ戻る．キャンセル時は，追加画面からは一覧画面へ，変更画面と削除確認画面からは詳細画面へ戻る．
 
 ```mermaid
 stateDiagram-v2
@@ -174,7 +174,7 @@ start_rider --> add_rider: 追加画面を表示
 add_rider --> start_rider: 追加を確定
 add_rider --> start_rider: キャンセル
 details_rider --> change_rider: 変更画面を表示
-change_rider --> start_rider: 変更を確定
+change_rider --> details_rider: 変更を確定
 change_rider --> details_rider: キャンセル
 details_rider --> delete_rider: 削除確認画面を表示
 delete_rider --> start_rider: 削除を確定
