@@ -8,13 +8,16 @@
     </head>
     <body>
         <table>
-        <tr><th>技の種類</th><th>技の名前</th><th>技の説明</th></tr>
+        <tr><th>No.</th><th>技の種類</th><th>技の名前</th><th>技の説明</th></tr>
+        <%let number =0; %>
         <% for (let row of data ) { %>
             <tr>
+                <td><%= number +1 %></td>
                 <td><%= row.type%></td>
-                <td><%= row.name%></td>
+                <td><a href="/taido/<%= number%>"><%= row.name%></a></td>
                 <td><%= row.notes%></td>
             </tr>
+            <% number++; %>
         <% } %>
         </table>
     </body>

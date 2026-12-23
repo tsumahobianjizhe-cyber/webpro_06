@@ -21,6 +21,13 @@ app.get("/taido", (req, res) => {
     res.render('taido', { data: taido });
 });
 
+app.get("/taido/:number", (req, res) => {
+    // 本来ならここにDBとのやり取りが入る
+    const id = req.params.number;
+    const detail = taido[id];
+    res.render('taido_detail', { data: detail});
+});
+
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });
