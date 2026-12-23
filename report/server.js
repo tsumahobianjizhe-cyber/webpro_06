@@ -1,0 +1,16 @@
+"uses strict";
+
+const express = require("express");
+const app = express();
+
+app.set('view engine', 'ejs');
+app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
+
+let taido = [
+    { id: 1, type: "旋", name: "旋体直状突き", notes: "回転中の体軸を安定させ，技の後は構えに戻る．" },
+    { id: 2, type: "運", name: "運体蹴り突き", notes: "昇降動作と蹴り・突きのつながりを意識する．" },
+    { id: 3, type: "変", name: "変体海老蹴り", notes: "体を倒すときに支持を安定させ，姿勢が崩れないようにする．" },
+    { id: 4, type: "捻", name: "捻体半月当て", notes: "支持を安定させ，胴体の捻りを意識する．" },
+    { id: 5, type: "転", name: "転体背前転突き", notes: "前転から起き上がる際の姿勢と動作の連続性を意識する．" }
+];
