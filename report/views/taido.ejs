@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Taido</title>
+        <link rel="stylesheet" href="/stylesheets/style.css">
+    </head>
+    <body>
+        <table>
+        <tr><th>技の種類</th><th>技の名前</th><th>技の説明</th></tr>
+        <% for (let row of data ) { %>
+            <tr>
+                <td><%= row.type%></td>
+                <td><%= row.name%></td>
+                <td><%= row.notes%></td>
+            </tr>
+        <% } %>
+        </table>
+    </body>
+</html>
