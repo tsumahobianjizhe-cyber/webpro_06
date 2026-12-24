@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= data.name %>の変更</title>
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+
+<body>
+    <h2><%= data.name %>の変更</h2>
+
+    <form action="/taido/edit/<%= data.id %>" method="POST">
+        <table>
+            <tr>
+                <th>項目</th>
+                <th>データ</th>
+            </tr>
+
+            <tr>
+                <td>ID</td>
+                <td><%= data.id %></td>
+            </tr>
+
+            <tr>
+                <td>技の種類</td>
+                <td>
+                    <select name="type" id="type" required>
+                        <option value="旋" <%= data.type === "旋" ? "selected" : "" %>>旋体</option>
+                        <option value="運" <%= data.type === "運" ? "selected" : "" %>>運体</option>
+                        <option value="変" <%= data.type === "変" ? "selected" : "" %>>変体</option>
+                        <option value="捻" <%= data.type === "捻" ? "selected" : "" %>>捻体</option>
+                        <option value="転" <%= data.type === "転" ? "selected" : "" %>>転体</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>技の名前</td>
+                <td>
+                    <input type="text" name="name"
+                        value="<%= data.name %>" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>技の説明</td>
+                <td>
+                    <textarea name="notes"><%= data.notes %></textarea>
+                </td>
+            </tr>
+        </table>
+
+        <button type="submit">変更</button>
+    </form>
+
+    <a href="/taido/<%= data.id %>">キャンセル</a>
+</body>
+</html>
