@@ -166,6 +166,29 @@ app.get("/rider/:id", (req, res) => {
     res.render("rider_detail", { data: detail });
 });
 
+app.get("/rider/delete/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = rider.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("rider_delete", { data: detail });
+});
+
+app.post("/rider/delete/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = rider.findIndex(row => row.id === id);
+
+    if (index === -1) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    rider.splice(index, 1);
+    res.redirect('/rider');
+});
+
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= data.name %>の削除確認</title>
+    </head>
+    <body>
+        <h1><%= data.name %>の削除確認</h1>
+        <table>
+            <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+            <tr><th scope="row">ID</th><td><%= data.id %></td></tr>
+            <tr><th scope="row">放送年</th><td><%= data.year %></td></tr>
+            <tr><th scope="row">ライダー名</th><td><%= data.name %></td></tr>
+            <tr><th scope="row">必殺技</th><td><%= data.special_move || "未登録" %></td></tr>
+            <tr><th scope="row">変身者の名前</th><td><%= data.user_name || "未登録" %></td></tr>
+        </table>
+        <p>以下のデータを削除してもよろしいですか？</p>
+        <form action="/rider/delete/<%= data.id %>" method="POST">
+            <a href="/rider/<%= data.id %>">キャンセル</a>
+            <button type="submit" style="background-color: #b00020; color: white;">削除</button>
+        </form>
+    </body>
+</html>

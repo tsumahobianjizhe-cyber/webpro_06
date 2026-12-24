@@ -15,6 +15,7 @@
             <tr><th scope="row">必殺技</th><td><%= data.special_move || "未登録" %></td></tr>
             <tr><th scope="row">変身者の名前</th><td><%= data.user_name || "未登録" %></td></tr>
         </table>
+        <a href="/rider/delete/<%= data.id %>">仮面ライダーの削除</a>
         <a href="/rider">一覧画面へ戻る</a>
     </body>
 </html>
