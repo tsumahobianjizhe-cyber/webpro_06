@@ -1,4 +1,4 @@
-"uses strict";
+"use strict";
 
 const express = require("express");
 const app = express();
@@ -21,11 +21,22 @@ app.get("/taido", (req, res) => {
     res.render('taido', { data: taido });
 });
 
-app.get("/taido/:number", (req, res) => {
-    // 本来ならここにDBとのやり取りが入る
-    const id = req.params.number;
-    const detail = taido[id];
-    res.render('taido_detail', { data: detail});
+app.get("/taido/:id", (req, res) => {
+    const id = Number(req.params.id);
+    let detail;
+
+    for (let row of taido) {
+        if (row.id === id) {
+            detail = row;
+            break;
+        }
+    }
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("taido_detail", { data: detail });
 });
 
 app.listen(8080, () => {
