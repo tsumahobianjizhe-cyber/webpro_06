@@ -139,6 +139,17 @@ app.get("/rider", (req, res) => {
     res.render('rider', { data: sortedRiders });
 });
 
+app.get("/rider/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = rider.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("rider_detail", { data: detail });
+});
+
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });
