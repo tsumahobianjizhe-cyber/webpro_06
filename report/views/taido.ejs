@@ -4,18 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Taido</title>
-        <link rel="stylesheet" href="/stylesheets/style.css">
+        <link rel="stylesheet" href="/public/css/style.css">
     </head>
     <body>
         <table>
-        <tr><th>No.</th><th>技の種類</th><th>技の名前</th><th>技の説明</th></tr>
+        <tr><th>No.</th><th>技の種類</th><th>技の名前</th></tr>
         <%let number =0; %>
         <% for (let row of data ) { %>
             <tr>
                 <td><%= number +1 %></td>
                 <td><%= row.type%></td>
-                <td><a href="/taido/<%= number%>"><%= row.name%></a></td>
-                <td><%= row.notes%></td>
+                <td><a href="/taido/<%= row.id %>"><%= row.name%></a></td>
             </tr>
             <% number++; %>
         <% } %>
