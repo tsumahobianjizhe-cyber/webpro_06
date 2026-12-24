@@ -19,7 +19,7 @@
                         <tr>
                             <td><%= i + 1 %></td>
                             <td><%= data[i].year %></td>
-                            <td><%= data[i].name %></td>
+                            <td><a href="/rider/<%= data[i].id %>"><%= data[i].name %></a></td>
                         </tr>
                     <% } %>
                 </tbody>
