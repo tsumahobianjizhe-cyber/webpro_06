@@ -36,14 +36,7 @@ app.get("/taido/create", (req, res) => {
 
 app.get("/taido/:id", (req, res) => {
     const id = Number(req.params.id);
-    let detail;
-
-    for (let row of taido) {
-        if (row.id === id) {
-            detail = row;
-            break;
-        }
-    }
+    const detail = taido.find(row => row.id === id);
 
     if (detail === undefined) {
         return res.status(404).send("データが存在しません");
@@ -52,8 +45,27 @@ app.get("/taido/:id", (req, res) => {
     res.render("taido_detail", { data: detail });
 });
 
-app.listen(8080, () => {
-    console.log("Server is running on port 8080");
+app.get("/taido/delete/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = taido.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("taido_delete", { data: detail });
+});
+
+app.post("/taido/delete/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = taido.findIndex(row => row.id === id);
+
+    if (index === -1) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    taido.splice(index, 1);
+    res.redirect('/taido');
 });
 
 app.post("/taido", (req, res) => {
@@ -65,4 +77,8 @@ app.post("/taido", (req, res) => {
     taido.push({ id, type, name, notes });
     nextTaidoId++;
     res.redirect('/taido');
+});
+
+app.listen(8080, () => {
+    console.log("Server is running on port 8080");
 });
