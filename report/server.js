@@ -21,6 +21,11 @@ app.get("/taido", (req, res) => {
     res.render('taido', { data: taido });
 });
 
+app.get("/taido/create", (req, res) => {
+    res.redirect('/public/taido_new.html');
+});
+
+
 app.get("/taido/:id", (req, res) => {
     const id = Number(req.params.id);
     let detail;
