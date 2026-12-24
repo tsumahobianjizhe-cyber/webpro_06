@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規登録</title>
+</head>
+<body>
+  <form action="/taido" method="post">
+    <label for="name">名前:</label>
+    <input type="text" name="name" id="name">
+    <label for="type">技の種類:</label>
+    <select name="type" id="type">
+      <option value="旋">旋体</option>
+      <option value="運">運体</option>
+      <option value="変">変体</option>
+      <option value="念">念体</option>
+      <option value="転">転体</option>
+    </select>
+    <label for="notes">説明:</label>
+    <textarea name="notes" id="notes"></textarea>
+  </form>
+</body>
+</html>
