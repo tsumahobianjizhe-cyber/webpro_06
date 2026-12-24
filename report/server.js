@@ -47,3 +47,13 @@ app.get("/taido/:id", (req, res) => {
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });
+
+app.post("/taido", (req, res) => {
+    const id = taido.length + 1;
+    const type = req.body.type;
+    const name = req.body.name;
+    const notes = req.body.notes;
+
+    taido.push({ id, type, name, notes });
+    res.redirect('/taido');
+});
