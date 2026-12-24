@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>千葉工業大学施設一覧</title>
+    </head>
+    <body>
+        <h1>千葉工業大学施設一覧</h1>
+        <% for (let campus of ["新習志野", "津田沼"]) { %>
+            <h2><%= campus %>キャンパス</h2>
+            <% const rows = data.filter(row => row.campus === campus); %>
+            <% if (rows.length === 0) { %>
+                <p>登録されたデータはありません</p>
+            <% } else { %>
+                <table>
+                    <thead>
+                        <tr><th>No.</th><th>施設名</th></tr>
+                    </thead>
+                    <tbody>
+                        <% for (let i = 0; i < rows.length; i++) { %>
+                            <tr>
+                                <td><%= i + 1 %></td>
+                                <td><%= rows[i].name %></td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            <% } %>
+        <% } %>
+    </body>
+</html>

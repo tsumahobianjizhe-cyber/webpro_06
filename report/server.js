@@ -56,6 +56,15 @@ for (let row of rider) {
     }
 }
 
+let facility = [
+    { id: 1, name: "4号館（体育館）", uses: "運動やトレーニング", campus: "新習志野" },
+    { id: 2, name: "6号館（図書館）", uses: "図書の閲覧や貸出", campus: "新習志野" },
+    { id: 3, name: "13号館（食堂棟）", uses: "食事や多目的ホールの利用", campus: "新習志野" },
+    { id: 4, name: "3号館", uses: "食堂，購買，ラウンジの利用", campus: "津田沼" },
+    { id: 5, name: "5号館（図書館）", uses: "図書の閲覧や貸出", campus: "津田沼" },
+    { id: 6, name: "6号館", uses: "講義の受講", campus: "津田沼" }
+];
+
 app.get("/taido", (req, res) => {
     // 本来ならここにDBとのやり取りが入る
     res.render('taido', { data: taido });
@@ -132,6 +141,10 @@ app.post("/taido", (req, res) => {
     taido.push({ id, type, name, notes });
     nextTaidoId++;
     res.redirect('/taido');
+});
+
+app.get("/facility", (req, res) => {
+    res.render('facility', { data: facility });
 });
 
 app.get("/rider", (req, res) => {
