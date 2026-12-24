@@ -56,6 +56,29 @@ app.get("/taido/delete/:id", (req, res) => {
     res.render("taido_delete", { data: detail });
 });
 
+app.get("/taido/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = taido.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("taido_edit", { data: detail });
+});
+
+app.post("/taido/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = taido.findIndex(row => row.id === id);
+    
+    if (index === -1) {
+        return res.status(404).send("データが存在しません");
+    }
+    const { type, name, notes } = req.body;
+    taido[index] = { ...taido[index], type, name, notes };
+    res.redirect('/taido/' + id);
+});
+
 app.post("/taido/delete/:id", (req, res) => {
     const id = Number(req.params.id);
     const index = taido.findIndex(row => row.id === id);
