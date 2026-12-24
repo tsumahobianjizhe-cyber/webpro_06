@@ -134,6 +134,11 @@ app.post("/taido", (req, res) => {
     res.redirect('/taido');
 });
 
+app.get("/rider", (req, res) => {
+    const sortedRiders = [...rider].sort((a, b) => a.year - b.year);
+    res.render('rider', { data: sortedRiders });
+});
+
 app.listen(8080, () => {
     console.log("Server is running on port 8080");
 });
