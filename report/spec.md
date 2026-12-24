@@ -85,18 +85,18 @@ IDを除く全項目に対応する入力欄を設ける．追加画面では各
 
 ## HTTPメソッドとリソース名
 
-3システムは共通のルーティング構造を採用する．以下の`{system}`は`taido`，`facility`，`rider`のいずれかを表す説明用の表記である．
+躰道の実装を基準とした共通のルーティング構造を採用する．以下の`{system}`は`taido`，`facility`，`rider`のいずれかを表す説明用の表記である。躰道では `GET /taido/create` から追加画面の `GET /public/taido_new.html` へリダイレクトする．
 
 | HTTPメソッド | リソース名 | 処理内容 | レスポンス |
 |---|---|---|---|
 | GET | `/{system}` | 全データを取得 | 一覧画面 |
-| GET | `/{system}/new` | 追加フォームを用意 | 追加画面 |
-| POST | `/{system}/new` | データを追加 | `/{system}`へリダイレクト |
+| GET | `/{system}/create` | 追加フォームを用意 | 追加画面 |
+| POST | `/{system}` | データを追加 | `/{system}`へリダイレクト |
 | GET | `/{system}/:id` | 対象データを取得 | 詳細画面 |
-| GET | `/{system}/:id/change` | 対象データを取得 | 変更画面 |
-| POST | `/{system}/:id/change` | 対象データを変更 | `/{system}/:id`へリダイレクト |
-| GET | `/{system}/:id/delete` | 対象データを取得 | 削除確認画面 |
-| POST | `/{system}/:id/delete` | 対象データを削除 | `/{system}`へリダイレクト |
+| GET | `/{system}/edit/:id` | 対象データを取得 | 変更画面 |
+| POST | `/{system}/edit/:id` | 対象データを変更 | `/{system}/:id`へリダイレクト |
+| GET | `/{system}/delete/:id` | 対象データを取得 | 削除確認画面 |
+| POST | `/{system}/delete/:id` | 対象データを削除 | `/{system}`へリダイレクト |
 
 ## リクエストデータ
 
@@ -105,13 +105,13 @@ URLに含まれるIDは`req.params.id`から取得し，フォームから送信
 | HTTPメソッド | リソース名 | `req.params` | `req.body` |
 |---|---|---|---|
 | GET | `/{system}` | なし | なし |
-| GET | `/{system}/new` | なし | なし |
-| POST | `/{system}/new` | なし | 各システムの入力項目 |
+| GET | `/{system}/create` | なし | なし |
+| POST | `/{system}` | なし | 各システムの入力項目 |
 | GET | `/{system}/:id` | `id` | なし |
-| GET | `/{system}/:id/change` | `id` | なし |
-| POST | `/{system}/:id/change` | `id` | 各システムの入力項目 |
-| GET | `/{system}/:id/delete` | `id` | なし |
-| POST | `/{system}/:id/delete` | `id` | なし |
+| GET | `/{system}/edit/:id` | `id` | なし |
+| POST | `/{system}/edit/:id` | `id` | 各システムの入力項目 |
+| GET | `/{system}/delete/:id` | `id` | なし |
+| POST | `/{system}/delete/:id` | `id` | なし |
 
 | システム | 追加・変更時の`req.body` |
 |---|---|
@@ -121,7 +121,7 @@ URLに含まれるIDは`req.params.id`から取得し，フォームから送信
 
 ## ルートの定義
 
-すべてのルーティングを`server.js`に記述する．1システムにつき8ルート，合計24ルートを定義する．システムごとにルートをまとめ，同一URLに対するGETとPOSTの処理は隣接して記述する．また，`/new`のルートは`/:id`の詳細表示ルートより先に定義する．
+躰道のルーティングを`server.js`に記述する．現在は躰道の8ルートを定義しており，大学施設と仮面ライダーは今後実装する．システムごとにルートをまとめ，同一URLに対するGETとPOSTは別々に処理する．また，`/create`のルートは`/:id`の詳細表示ルートより先に定義する．
 
 # エラー処理
 
@@ -171,9 +171,9 @@ stateDiagram-v2
 
 start_taido: /taido(技の一覧)
 details_taido: /taido/:id(技の詳細)
-add_taido: /taido/new(技を追加)
-change_taido: /taido/:id/change(技を変更)
-delete_taido: /taido/:id/delete(削除の確認)
+add_taido: /taido/create(技を追加)
+change_taido: /taido/edit/:id(技を変更)
+delete_taido: /taido/delete/:id(削除の確認)
 start_taido --> details_taido: 詳細表示
 details_taido --> start_taido: 一覧画面に戻る
 start_taido --> add_taido: 追加画面を表示
@@ -227,9 +227,9 @@ stateDiagram-v2
 
 start_facility: /facility(施設の一覧)
 details_facility: /facility/:id(施設の詳細)
-add_facility: /facility/new(施設を追加)
-change_facility: /facility/:id/change(施設を変更)
-delete_facility: /facility/:id/delete(削除の確認)
+add_facility: /facility/create(施設を追加)
+change_facility: /facility/edit/:id(施設を変更)
+delete_facility: /facility/delete/:id(削除の確認)
 start_facility --> details_facility: 詳細表示
 details_facility --> start_facility: 一覧画面に戻る
 start_facility --> add_facility: 追加画面を表示
@@ -281,9 +281,9 @@ stateDiagram-v2
 
 start_rider: /rider(仮面ライダーの一覧)
 details_rider: /rider/:id(仮面ライダーの詳細)
-add_rider: /rider/new(仮面ライダーを追加)
-change_rider: /rider/:id/change(仮面ライダーを変更)
-delete_rider: /rider/:id/delete(削除の確認)
+add_rider: /rider/create(仮面ライダーを追加)
+change_rider: /rider/edit/:id(仮面ライダーを変更)
+delete_rider: /rider/delete/:id(削除の確認)
 start_rider --> details_rider: 詳細表示
 details_rider --> start_rider: 一覧画面に戻る
 start_rider --> add_rider: 追加画面を表示
