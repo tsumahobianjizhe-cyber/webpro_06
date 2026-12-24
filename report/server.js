@@ -139,6 +139,22 @@ app.get("/rider", (req, res) => {
     res.render('rider', { data: sortedRiders });
 });
 
+app.get("/rider/create", (req, res) => {
+    res.redirect('/public/rider_new.html');
+});
+
+app.post("/rider", (req, res) => {
+    const id = nextRiderId;
+    const year = Number(req.body.year);
+    const name = req.body.name;
+    const special_move = req.body.special_move;
+    const user_name = req.body.user_name;
+
+    rider.push({ id, year, name, special_move, user_name });
+    nextRiderId++;
+    res.redirect('/rider');
+});
+
 app.get("/rider/:id", (req, res) => {
     const id = Number(req.params.id);
     const detail = rider.find(row => row.id === id);

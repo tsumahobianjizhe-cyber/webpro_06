@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>仮面ライダーの追加</title>
+    </head>
+    <body>
+        <h1>仮面ライダーの追加</h1>
+        <form action="/rider" method="post">
+            <p>
+                <label for="name">ライダー名（必須）</label>
+                <input type="text" name="name" id="name" required>
+            </p>
+            <p>
+                <label for="year">放送年（必須）</label>
+                <input type="number" name="year" id="year" min="1" step="1" required>
+            </p>
+            <p>
+                <label for="special_move">必殺技</label>
+                <input type="text" name="special_move" id="special_move">
+            </p>
+            <p>
+                <label for="user_name">変身者の名前</label>
+                <input type="text" name="user_name" id="user_name">
+            </p>
+            <button type="submit">登録</button>
+            <a href="/rider">キャンセル</a>
+        </form>
+    </body>
+</html>
