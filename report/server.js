@@ -16,6 +16,14 @@ let taido = [
     { id: 5, type: "転", name: "転体背前転突き", notes: "前転から起き上がる際の姿勢と動作の連続性を意識する．" }
 ];
 
+let nextTaidoId = 1;
+
+for (let row of taido) {
+    if (row.id >= nextTaidoId) {
+        nextTaidoId = row.id + 1;
+    }
+}
+
 app.get("/taido", (req, res) => {
     // 本来ならここにDBとのやり取りが入る
     res.render('taido', { data: taido });
@@ -49,11 +57,12 @@ app.listen(8080, () => {
 });
 
 app.post("/taido", (req, res) => {
-    const id = taido.length + 1;
+    const id = nextTaidoId;
     const type = req.body.type;
     const name = req.body.name;
     const notes = req.body.notes;
 
     taido.push({ id, type, name, notes });
+    nextTaidoId++;
     res.redirect('/taido');
 });
