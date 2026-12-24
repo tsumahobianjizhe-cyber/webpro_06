@@ -24,6 +24,38 @@ for (let row of taido) {
     }
 }
 
+// 平成仮面ライダーのテレビシリーズ各作品の主役．year は放送開始年．
+let rider = [
+    { id: 1, year: 2000, name: "仮面ライダークウガ", special_move: "マイティキック", user_name: "五代雄介" },
+    { id: 2, year: 2001, name: "仮面ライダーアギト", special_move: "ライダーキック", user_name: "津上翔一" },
+    { id: 3, year: 2002, name: "仮面ライダー龍騎", special_move: "ドラゴンライダーキック", user_name: "城戸真司" },
+    { id: 4, year: 2003, name: "仮面ライダーファイズ", special_move: "クリムゾンスマッシュ", user_name: "乾巧" },
+    { id: 5, year: 2004, name: "仮面ライダーブレイド", special_move: "ライトニングブラスト", user_name: "剣崎一真" },
+    { id: 6, year: 2005, name: "仮面ライダー響鬼", special_move: "音撃打・火炎連打の型", user_name: "ヒビキ" },
+    { id: 7, year: 2006, name: "仮面ライダーカブト", special_move: "ライダーキック", user_name: "天道総司" },
+    { id: 8, year: 2007, name: "仮面ライダー電王", special_move: "エクストリームスラッシュ", user_name: "野上良太郎" },
+    { id: 9, year: 2008, name: "仮面ライダーキバ", special_move: "ダークネスムーンブレイク", user_name: "紅渡" },
+    { id: 10, year: 2009, name: "仮面ライダーディケイド", special_move: "ディメンションキック", user_name: "門矢士" },
+    { id: 11, year: 2009, name: "仮面ライダーW", special_move: "ジョーカーエクストリーム", user_name: "左翔太郎・フィリップ" },
+    { id: 12, year: 2010, name: "仮面ライダーオーズ", special_move: "タトバキック", user_name: "火野映司" },
+    { id: 13, year: 2011, name: "仮面ライダーフォーゼ", special_move: "ライダーロケットドリルキック", user_name: "如月弦太朗" },
+    { id: 14, year: 2012, name: "仮面ライダーウィザード", special_move: "ストライクウィザード", user_name: "操真晴人" },
+    { id: 15, year: 2013, name: "仮面ライダー鎧武", special_move: "無頼キック", user_name: "葛葉紘汰" },
+    { id: 16, year: 2014, name: "仮面ライダードライブ", special_move: "スピードロップ", user_name: "泊進ノ介" },
+    { id: 17, year: 2015, name: "仮面ライダーゴースト", special_move: "オメガドライブ オレ", user_name: "天空寺タケル" },
+    { id: 18, year: 2016, name: "仮面ライダーエグゼイド", special_move: "マイティクリティカルストライク", user_name: "宝生永夢" },
+    { id: 19, year: 2017, name: "仮面ライダービルド", special_move: "ボルテックフィニッシュ", user_name: "桐生戦兎" },
+    { id: 20, year: 2018, name: "仮面ライダージオウ", special_move: "タイムブレーク", user_name: "常磐ソウゴ" }
+];
+
+let nextRiderId = 1;
+
+for (let row of rider) {
+    if (row.id >= nextRiderId) {
+        nextRiderId = row.id + 1;
+    }
+}
+
 app.get("/taido", (req, res) => {
     // 本来ならここにDBとのやり取りが入る
     res.render('taido', { data: taido });
