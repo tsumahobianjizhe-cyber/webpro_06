@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>仮面ライダー一覧</title>
+    </head>
+    <body>
+        <h1>仮面ライダー一覧</h1>
+        <% if (data.length === 0) { %>
+            <p>登録されたデータはありません</p>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr><th>No.</th><th>放送年</th><th>ライダー名</th></tr>
+                </thead>
+                <tbody>
+                    <% for (let i = 0; i < data.length; i++) { %>
+                        <tr>
+                            <td><%= i + 1 %></td>
+                            <td><%= data[i].year %></td>
+                            <td><%= data[i].name %></td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        <% } %>
+    </body>
+</html>
