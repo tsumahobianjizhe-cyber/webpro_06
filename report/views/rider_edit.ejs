@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= data.name %>の変更</title>
+    </head>
+    <body>
+        <h1><%= data.name %>の変更</h1>
+        <form action="/rider/edit/<%= data.id %>" method="POST">
+            <table>
+                <tr><th scope="col">項目</th><th scope="col">内容</th></tr>
+                <tr><th scope="row">ID</th><td><%= data.id %></td></tr>
+                <tr>
+                    <th scope="row"><label for="year">放送年（必須）</label></th>
+                    <td><input type="number" name="year" id="year" value="<%= data.year %>" min="1" step="1" required></td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="name">ライダー名（必須）</label></th>
+                    <td><input type="text" name="name" id="name" value="<%= data.name %>" required></td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="special_move">必殺技</label></th>
+                    <td><input type="text" name="special_move" id="special_move" value="<%= data.special_move %>"></td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="user_name">変身者の名前</label></th>
+                    <td><input type="text" name="user_name" id="user_name" value="<%= data.user_name %>"></td>
+                </tr>
+            </table>
+            <button type="submit">変更</button>
+        </form>
+        <a href="/rider/<%= data.id %>">キャンセル</a>
+    </body>
+</html>

@@ -177,6 +177,31 @@ app.get("/rider/delete/:id", (req, res) => {
     res.render("rider_delete", { data: detail });
 });
 
+app.get("/rider/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = rider.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("rider_edit", { data: detail });
+});
+
+app.post("/rider/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = rider.findIndex(row => row.id === id);
+
+    if (index === -1) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    const { name, special_move, user_name } = req.body;
+    const year = Number(req.body.year);
+    rider[index] = { ...rider[index], year, name, special_move, user_name };
+    res.redirect('/rider/' + id);
+});
+
 app.post("/rider/delete/:id", (req, res) => {
     const id = Number(req.params.id);
     const index = rider.findIndex(row => row.id === id);
