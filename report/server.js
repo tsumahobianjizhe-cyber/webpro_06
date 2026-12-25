@@ -138,6 +138,10 @@ app.post("/taido/edit/:id", (req, res) => {
         return res.status(400).send("技の種類を選択してください");
     }
 
+    if (!["旋", "運", "変", "捻", "転"].includes(type)) {
+        return res.status(400).send("技の種類が不正です");
+    }
+
     taido[index] = { ...taido[index], type, name, notes };
     res.redirect('/taido/' + id);
 });
@@ -166,6 +170,10 @@ app.post("/taido", (req, res) => {
         return res.status(400).send("技の種類を選択してください");
     }
 
+    if (!["旋", "運", "変", "捻", "転"].includes(type)) {
+        return res.status(400).send("技の種類が不正です");
+    }
+
     const id = nextTaidoId;
     taido.push({ id, type, name, notes });
     nextTaidoId++;
@@ -190,6 +198,10 @@ app.post("/facility", (req, res) => {
 
     if (isBlank(campus)) {
         return res.status(400).send("キャンパスを選択してください");
+    }
+
+    if (!["新習志野", "津田沼"].includes(campus)) {
+        return res.status(400).send("キャンパス名が不正です");
     }
 
     const id = nextFacilityId;
@@ -249,6 +261,10 @@ app.post("/facility/edit/:id", (req, res) => {
         return res.status(400).send("キャンパスを選択してください");
     }
 
+    if (!["新習志野", "津田沼"].includes(campus)) {
+        return res.status(400).send("キャンパス名が不正です");
+    }
+
     facility[index] = { ...facility[index], name, uses, campus };
     res.redirect('/facility/' + id);
 });
@@ -286,8 +302,13 @@ app.post("/rider", (req, res) => {
         return res.status(400).send("放送年を入力してください");
     }
 
-    const id = nextRiderId;
     const year = Number(yearText);
+
+    if (!Number.isInteger(year) || year < 1) {
+        return res.status(400).send("放送年が不正です");
+    }
+
+    const id = nextRiderId;
     rider.push({ id, year, name, special_move, user_name });
     nextRiderId++;
     res.redirect('/rider');
@@ -345,6 +366,11 @@ app.post("/rider/edit/:id", (req, res) => {
     }
 
     const year = Number(yearText);
+
+    if (!Number.isInteger(year) || year < 1) {
+        return res.status(400).send("放送年が不正です");
+    }
+
     rider[index] = { ...rider[index], year, name, special_move, user_name };
     res.redirect('/rider/' + id);
 });
