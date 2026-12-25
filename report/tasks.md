@@ -23,9 +23,9 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [X] データ構造 :writing_hand:
   - [x] リソース名ごとの機能の詳細 :writing_hand:
 - [ ] 管理者向けドキュメントの構成
-  - [ ] インストールから起動までの手順確認 :computer:
-  - [ ] インストール方法 :writing_hand:
-  - [ ] 起動方法 :writing_hand:
+  - [x] インストールから起動までの手順確認 :computer:
+  - [x] インストール方法 :writing_hand:
+  - [x] 起動方法 :writing_hand:
   - [ ] 起動できない場合 :writing_hand:
   - [ ] 終了方法 :writing_hand:
   - [ ] 分かっている不具合 :writing_hand:
