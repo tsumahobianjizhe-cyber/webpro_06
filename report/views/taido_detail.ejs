@@ -8,13 +8,11 @@
     </head>
     <body>
         <table>
-            <tr><th>ID</th><th>技の種類</th><th>技の名前</th><th>技の説明</th></tr>
-            <tr>
-                <td><%= data.id %></td>
-                <td><%= data.type %></td>
-                <td><%= data.name %></td>
-                <td><%= data.notes %></td>
-            </tr>
+            <tr><th>項目名</th><th>内容</th></tr>
+            <tr><th>ID</th><td><%= data.id %></td></tr>
+            <tr><th>技の種類</th><td><%= data.type %></td></tr>
+            <tr><th>技の名前</th><td><%= data.name %></td></tr>
+            <tr><th>技の説明</th><td><%= data.notes || "未登録" %></td></tr>
         </table>
         <a href="/taido/delete/<%= data.id %>">技の削除</a>
         <a href="/taido/edit/<%= data.id %>">技の変更</a>
