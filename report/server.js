@@ -192,6 +192,30 @@ app.get("/facility/delete/:id", (req, res) => {
     res.render("facility_delete", { data: detail });
 });
 
+app.get("/facility/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = facility.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("facility_edit", { data: detail });
+});
+
+app.post("/facility/edit/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = facility.findIndex(row => row.id === id);
+
+    if (index === -1) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    const { name, uses, campus } = req.body;
+    facility[index] = { ...facility[index], name, uses, campus };
+    res.redirect('/facility/' + id);
+});
+
 app.post("/facility/delete/:id", (req, res) => {
     const id = Number(req.params.id);
     const index = facility.findIndex(row => row.id === id);
