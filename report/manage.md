@@ -71,3 +71,49 @@ webpro_06/
 | `report/spec.md` | 開発者向け仕様書． |
 
 画面用のファイル名は，先頭の `taido` が躰道，`facility` が大学施設，`rider` が仮面ライダーを表す．例えば，大学施設の追加画面には `public/facility_new.html`，詳細画面には `views/facility_detail.ejs` を使用する．
+
+## 4．導入方法
+
+### 4.1 必要なソフトウェアの確認
+
+macOSではターミナル，WindowsではPowerShellを開き，以下のコマンドを1行ずつ実行する．
+
+```bash
+git --version
+node -v
+npm -v
+```
+
+それぞれのバージョン番号が表示されれば，ソースコードの取得とパッケージの導入に進むことができる．コマンドが見つからない場合は，[Git公式サイト](https://git-scm.com/install/)または[Node.js公式サイト](https://nodejs.org/ja/download)から必要なソフトウェアをインストールする．その後，ターミナルまたはPowerShellを開き直し，再度バージョン番号を確認する．
+
+### 4.2 ソースコードの取得
+
+プロジェクトを保存したいフォルダーでターミナルまたはPowerShellを開き，以下のコマンドを実行する．
+
+```bash
+git clone https://github.com/tsumahobianjizhe-cyber/webpro_06.git
+cd webpro_06
+```
+
+`git clone` を実行すると，現在のフォルダー内に `webpro_06` フォルダーが作成される．`cd webpro_06` でその中に移動する．
+
+### 4.3 パッケージの導入
+
+`package.json` と `package-lock.json` がある `webpro_06/` で，以下のコマンドを実行する．
+
+```bash
+npm ci
+```
+
+必要なパッケージが `node_modules/` にインストールされる．3つのシステムは共通のパッケージを使用するため，この操作は初回に1度行う．
+
+### 4.4 導入結果の確認
+
+`webpro_06/` で以下のコマンドを実行する．
+
+```bash
+npm ls express ejs --depth=0
+```
+
+出力に `express@4.22.3` と `ejs@3.1.10` の両方が表示されれば，今回の開発環境と同じバージョンのパッケージが導入されている．続いて，次節の手順でサーバーを起動する．
+
