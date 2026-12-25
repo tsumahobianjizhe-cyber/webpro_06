@@ -21,7 +21,7 @@
                         <% for (let i = 0; i < rows.length; i++) { %>
                             <tr>
                                 <td><%= i + 1 %></td>
-                                <td><%= rows[i].name %></td>
+                                <td><a href="/facility/<%= rows[i].id %>"><%= rows[i].name %></a></td>
                             </tr>
                         <% } %>
                     </tbody>

@@ -147,6 +147,17 @@ app.get("/facility", (req, res) => {
     res.render('facility', { data: facility });
 });
 
+app.get("/facility/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const detail = facility.find(row => row.id === id);
+
+    if (detail === undefined) {
+        return res.status(404).send("データが存在しません");
+    }
+
+    res.render("facility_detail", { data: detail });
+});
+
 app.get("/rider", (req, res) => {
     const sortedRiders = [...rider].sort((a, b) => a.year - b.year);
     res.render('rider', { data: sortedRiders });

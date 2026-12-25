@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= data.name %>の詳細</title>
+    </head>
+    <body>
+        <h1><%= data.name %>の詳細</h1>
+        <table>
+            <tr><th>項目</th><th>内容</th></tr>
+            <tr><th>施設ID</th><td><%= data.id %></td></tr>
+            <tr><th>施設名</th><td><%= data.name %></td></tr>
+            <tr><th>用途</th><td><%= data.uses || "未登録" %></td></tr>
+            <tr><th>キャンパス名</th><td><%= data.campus %></td></tr>
+        </table>
+        <a href="/facility">一覧画面へ戻る</a>
+    </body>
+</html>
