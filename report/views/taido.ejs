@@ -1,24 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Taido</title>
+        <title>躰道の技一覧</title>
         <link rel="stylesheet" href="/public/css/style.css">
     </head>
     <body>
+        <h1>躰道の技一覧</h1>
         <% if (data.length === 0) { %>
             <p>登録されたデータはありません</p>
         <% } else { %>
             <table>
-                <tr><th>No.</th><th>技の種類</th><th>技の名前</th></tr>
-                <% for (let i = 0; i < data.length; i++) { %>
-                    <tr>
-                        <td><%= i + 1 %></td>
-                        <td><%= data[i].type %></td>
-                        <td><a href="/taido/<%= data[i].id %>"><%= data[i].name %></a></td>
-                    </tr>
-                <% } %>
+                <thead>
+                    <tr><th>No.</th><th>技の種類</th><th>技の名前</th></tr>
+                </thead>
+                <tbody>
+                    <% for (let i = 0; i < data.length; i++) { %>
+                        <tr>
+                            <td><%= i + 1 %></td>
+                            <td><%= data[i].type %></td>
+                            <td><a href="/taido/<%= data[i].id %>"><%= data[i].name %></a></td>
+                        </tr>
+                    <% } %>
+                </tbody>
             </table>
         <% } %>
         <a href="/taido/create">技の追加</a>

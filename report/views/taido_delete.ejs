@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Taido</title>
+        <title><%= data.name %>の削除確認</title>
         <link rel="stylesheet" href="/public/css/style.css">
     </head>
     <body>
+        <h1><%= data.name %>の削除確認</h1>
         <table>
-            <tr><th>項目名</th><th>内容</th></tr>
+            <tr><th>項目</th><th>内容</th></tr>
             <tr><th>ID</th><td><%= data.id %></td></tr>
             <tr><th>技の種類</th><td><%= data.type %></td></tr>
             <tr><th>技の名前</th><td><%= data.name %></td></tr>
             <tr><th>技の説明</th><td><%= data.notes || "未登録" %></td></tr>
         </table>
+        <p>以下のデータを削除してもよろしいですか？</p>
         <form action="/taido/delete/<%= data.id %>" method="POST">
-            <p>以下のデータを削除してもよろしいですか？</p>
-            <button type="submit" style="background-color: red; color: white;">削除</button>
+            <a href="/taido/<%= data.id %>">キャンセル</a>
+            <button type="submit" style="background-color: #b00020; color: white;">削除</button>
         </form>
-        <a href="/taido/<%= data.id %>">キャンセル</a>
     </body>
 </html>
