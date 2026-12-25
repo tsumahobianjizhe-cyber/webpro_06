@@ -7,18 +7,20 @@
         <link rel="stylesheet" href="/public/css/style.css">
     </head>
     <body>
-        <table>
-        <tr><th>No.</th><th>技の種類</th><th>技の名前</th></tr>
-        <%let number =0; %>
-        <% for (let row of data ) { %>
-            <tr>
-                <td><%= number +1 %></td>
-                <td><%= row.type%></td>
-                <td><a href="/taido/<%= row.id %>"><%= row.name%></a></td>
-            </tr>
-            <% number++; %>
+        <% if (data.length === 0) { %>
+            <p>登録されたデータはありません</p>
+        <% } else { %>
+            <table>
+                <tr><th>No.</th><th>技の種類</th><th>技の名前</th></tr>
+                <% for (let i = 0; i < data.length; i++) { %>
+                    <tr>
+                        <td><%= i + 1 %></td>
+                        <td><%= data[i].type %></td>
+                        <td><a href="/taido/<%= data[i].id %>"><%= data[i].name %></a></td>
+                    </tr>
+                <% } %>
+            </table>
         <% } %>
-        </table>
         <a href="/taido/create">技の追加</a>
     </body>
 </html>
