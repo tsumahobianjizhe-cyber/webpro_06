@@ -65,6 +65,14 @@ let facility = [
     { id: 6, name: "6号館", uses: "講義の受講", campus: "津田沼" }
 ];
 
+let nextFacilityId = 1;
+
+for (let row of facility) {
+    if (row.id >= nextFacilityId) {
+        nextFacilityId = row.id + 1;
+    }
+}
+
 app.get("/taido", (req, res) => {
     // 本来ならここにDBとのやり取りが入る
     res.render('taido', { data: taido });
@@ -145,6 +153,21 @@ app.post("/taido", (req, res) => {
 
 app.get("/facility", (req, res) => {
     res.render('facility', { data: facility });
+});
+
+app.get("/facility/create", (req, res) => {
+    res.redirect('/public/facility_new.html');
+});
+
+app.post("/facility", (req, res) => {
+    const id = nextFacilityId;
+    const name = req.body.name;
+    const uses = req.body.uses;
+    const campus = req.body.campus;
+
+    facility.push({ id, name, uses, campus });
+    nextFacilityId++;
+    res.redirect('/facility');
 });
 
 app.get("/facility/:id", (req, res) => {

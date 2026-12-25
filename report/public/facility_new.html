@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>施設の追加</title>
+    </head>
+    <body>
+        <h1>施設の追加</h1>
+        <form action="/facility" method="post">
+            <p>
+                <label for="name">施設名（必須）</label>
+                <input type="text" name="name" id="name" required>
+            </p>
+            <p>
+                <label for="uses">用途</label>
+                <textarea name="uses" id="uses"></textarea>
+            </p>
+            <p>
+                <label for="campus">キャンパス名（必須）</label>
+                <select name="campus" id="campus" required>
+                    <option value="">選択してください</option>
+                    <option value="新習志野">新習志野</option>
+                    <option value="津田沼">津田沼</option>
+                </select>
+            </p>
+            <button type="submit">登録</button>
+            <a href="/facility">キャンセル</a>
+        </form>
+    </body>
+</html>
