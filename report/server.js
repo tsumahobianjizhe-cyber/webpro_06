@@ -73,6 +73,10 @@ for (let row of facility) {
     }
 }
 
+function isBlank(value) {
+    return typeof value !== "string" || value.trim() === "";
+}
+
 app.get("/taido", (req, res) => {
     // 本来ならここにDBとのやり取りが入る
     res.render('taido', { data: taido });
@@ -123,7 +127,17 @@ app.post("/taido/edit/:id", (req, res) => {
     if (index === -1) {
         return res.status(404).send("データが存在しません");
     }
-    const { type, name, notes } = req.body;
+
+    const { type, name, notes } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("技の名前を入力してください");
+    }
+
+    if (isBlank(type)) {
+        return res.status(400).send("技の種類を選択してください");
+    }
+
     taido[index] = { ...taido[index], type, name, notes };
     res.redirect('/taido/' + id);
 });
@@ -141,11 +155,18 @@ app.post("/taido/delete/:id", (req, res) => {
 });
 
 app.post("/taido", (req, res) => {
-    const id = nextTaidoId;
-    const type = req.body.type;
-    const name = req.body.name;
-    const notes = req.body.notes;
 
+    const { type, name, notes } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("技の名前を入力してください");
+    }
+
+    if (isBlank(type)) {
+        return res.status(400).send("技の種類を選択してください");
+    }
+
+    const id = nextTaidoId;
     taido.push({ id, type, name, notes });
     nextTaidoId++;
     res.redirect('/taido');
@@ -160,11 +181,18 @@ app.get("/facility/create", (req, res) => {
 });
 
 app.post("/facility", (req, res) => {
-    const id = nextFacilityId;
-    const name = req.body.name;
-    const uses = req.body.uses;
-    const campus = req.body.campus;
 
+    const { name, uses, campus } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("施設名を入力してください");
+    }
+
+    if (isBlank(campus)) {
+        return res.status(400).send("キャンパスを選択してください");
+    }
+
+    const id = nextFacilityId;
     facility.push({ id, name, uses, campus });
     nextFacilityId++;
     res.redirect('/facility');
@@ -211,7 +239,16 @@ app.post("/facility/edit/:id", (req, res) => {
         return res.status(404).send("データが存在しません");
     }
 
-    const { name, uses, campus } = req.body;
+    const { name, uses, campus } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("施設名を入力してください");
+    }
+
+    if (isBlank(campus)) {
+        return res.status(400).send("キャンパスを選択してください");
+    }
+
     facility[index] = { ...facility[index], name, uses, campus };
     res.redirect('/facility/' + id);
 });
@@ -238,12 +275,19 @@ app.get("/rider/create", (req, res) => {
 });
 
 app.post("/rider", (req, res) => {
-    const id = nextRiderId;
-    const year = Number(req.body.year);
-    const name = req.body.name;
-    const special_move = req.body.special_move;
-    const user_name = req.body.user_name;
 
+    const { year: yearText, name, special_move, user_name } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("ライダー名を入力してください");
+    }
+
+    if (isBlank(yearText)) {
+        return res.status(400).send("放送年を入力してください");
+    }
+
+    const id = nextRiderId;
+    const year = Number(yearText);
     rider.push({ id, year, name, special_move, user_name });
     nextRiderId++;
     res.redirect('/rider');
@@ -290,8 +334,17 @@ app.post("/rider/edit/:id", (req, res) => {
         return res.status(404).send("データが存在しません");
     }
 
-    const { name, special_move, user_name } = req.body;
-    const year = Number(req.body.year);
+    const { year: yearText, name, special_move, user_name } = req.body || {};
+
+    if (isBlank(name)) {
+        return res.status(400).send("ライダー名を入力してください");
+    }
+
+    if (isBlank(yearText)) {
+        return res.status(400).send("放送年を入力してください");
+    }
+
+    const year = Number(yearText);
     rider[index] = { ...rider[index], year, name, special_move, user_name };
     res.redirect('/rider/' + id);
 });
