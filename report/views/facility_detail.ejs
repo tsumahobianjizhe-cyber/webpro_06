@@ -14,6 +14,7 @@
             <tr><th>用途</th><td><%= data.uses || "未登録" %></td></tr>
             <tr><th>キャンパス名</th><td><%= data.campus %></td></tr>
         </table>
+        <a href="/facility/delete/<%= data.id %>">施設の削除</a>
         <a href="/facility">一覧画面へ戻る</a>
     </body>
 </html>
