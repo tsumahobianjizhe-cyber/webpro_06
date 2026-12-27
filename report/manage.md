@@ -21,6 +21,7 @@
 | 項目 | 動作環境 |
 |---|---|
 | OS | Node.js v26.12.1を使用する場合，macOS 13.5以降またはWindows 10以降（64ビット版）など |
+| 導入用ソフトウェア | Git（`git clone` でソースコードを取得するために使用する） |
 | 実行環境 | Node.js，npm |
 | 必要なパッケージ | Express，EJS |
 | Webブラウザ | Google Chrome，Safari，Microsoft Edgeなど |
@@ -31,7 +32,7 @@
 
 ## 3．ファイル構成
 
-必要なパッケージは `webpro_06/` でインストールする．3つのシステムを起動するには，`report/` に移動して `node server.js` を実行する．導入・起動に関係する主なファイルとディレクトリを以下に示す．
+必要なパッケージは `webpro_06/` でインストールする．3つのシステムを起動するには，`report/` に移動して `node server.js` を実行する．導入・起動および仕様書の閲覧に関係する主なファイルとディレクトリを以下に示す．
 
 ```text
 webpro_06/
@@ -57,6 +58,8 @@ webpro_06/
     │   ├── rider_detail.ejs
     │   ├── rider_edit.ejs
     │   └── rider_delete.ejs
+    ├── images/
+    ├── client.md
     ├── manage.md
     └── spec.md
 ```
@@ -69,6 +72,8 @@ webpro_06/
 | `report/server.js` | 3システム共通のWebサーバーを起動し，データを管理する． |
 | `report/public/` | 各システムの追加画面に使用するHTMLファイルを格納する． |
 | `report/views/` | 各システムの一覧・詳細・変更・削除確認画面に使用するEJSファイルを格納する． |
+| `report/images/` | 利用者向け仕様書で使用する画面画像を格納する． |
+| `report/client.md` | 利用者向け仕様書． |
 | `report/manage.md` | 管理者向け仕様書． |
 | `report/spec.md` | 開発者向け仕様書． |
 
